@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rewind Navideño 2026 🎄</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<style>
+:root{--disp:'Bebas Neue','Anton',Impact,'Arial Narrow',sans-serif;--bg:#070b1f;--red:#e63946;--gold:#ffd166;--green:#2ec4b6;--ink:#f8f9fa;--muted:#9aa3c7}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:Poppins,system-ui,sans-serif;overflow:hidden}
+.grad{background:linear-gradient(90deg,var(--red),var(--gold),var(--red));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+
+/* fondo */
+.blob{position:fixed;border-radius:50%;filter:blur(90px);opacity:.45;z-index:0;pointer-events:none}
+.b1{width:55vw;height:55vw;background:#c1121f;top:-20vw;left:-15vw;animation:float1 18s ease-in-out infinite}
+.b2{width:50vw;height:50vw;background:#1b7f5f;bottom:-25vw;right:-15vw;animation:float2 22s ease-in-out infinite}
+.b3{width:35vw;height:35vw;background:#3a2f9e;top:30%;left:40%;animation:float1 26s ease-in-out infinite reverse}
+@keyframes float1{50%{transform:translate(10vw,8vh) scale(1.1)}}
+@keyframes float2{50%{transform:translate(-8vw,-10vh) scale(1.15)}}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+
+/* luces */
+.lights{position:fixed;top:-6px;left:0;right:0;display:flex;justify-content:space-around;z-index:3;pointer-events:none}
+.lights::before{content:"";position:absolute;top:12px;left:0;right:0;height:2px;background:#1d2a1d}
+.bulb{width:14px;height:22px;border-radius:50%;margin-top:14px;position:relative;animation:blink 1.6s infinite}
+.bulb::before{content:"";position:absolute;top:-5px;left:3px;width:8px;height:7px;background:#2b3a2b;border-radius:2px}
+.bulb:nth-child(4n+1){background:#ff4d5e;--c:#ff4d5e}.bulb:nth-child(4n+2){background:#ffd166;--c:#ffd166;animation-delay:.4s}
+.bulb:nth-child(4n+3){background:#2ec4b6;--c:#2ec4b6;animation-delay:.8s}.bulb:nth-child(4n){background:#7b8cff;--c:#7b8cff;animation-delay:1.2s}
+@keyframes blink{0%,100%{box-shadow:0 4px 18px 3px var(--c);opacity:1}50%{box-shadow:none;opacity:.35}}
+
+.screen{position:fixed;inset:0;z-index:1;display:none}
+.screen.on{display:flex}
+
+/* panel */
+#setup{overflow:auto;justify-content:center;padding:60px 20px 40px}
+.panel{max-width:780px;width:100%}
+h1.logo{font-family:var(--disp);font-size:clamp(60px,10vw,120px);line-height:.88;letter-spacing:2px}
+.sub{color:var(--muted);margin:10px 0 28px}
+.card{background:rgba(255,255,255,.06);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:20px;margin-bottom:16px}
+.card h3{font-size:14px;text-transform:uppercase;letter-spacing:1.5px;color:var(--gold);margin-bottom:10px}
+input[type=text]{width:100%;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.35);color:var(--ink);font:inherit}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center}
+button,.btn{cursor:pointer;border:0;border-radius:10px;padding:11px 18px;font:600 15px Poppins,sans-serif;background:rgba(255,255,255,.12);color:var(--ink);display:inline-block;transition:.2s}
+button:hover,.btn:hover{background:rgba(255,255,255,.22);transform:translateY(-1px)}
+.btn input,.hidden{display:none}
+.big{width:100%;padding:20px;font-size:21px;background:linear-gradient(90deg,var(--red),#9d0208);box-shadow:0 8px 30px rgba(230,57,70,.45)}
+.big:hover{filter:brightness(1.12);background:linear-gradient(90deg,var(--red),#9d0208)}
+.big:disabled{opacity:.35;cursor:not-allowed;filter:none;transform:none}
+.stat{font-family:var(--disp);font-size:68px;color:var(--gold);line-height:1}
+.stat.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.25);color:#fff}}
+.small{font-size:13px;color:var(--muted)}
+.err{color:#ff8a8a}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{font-size:13px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.1)}
+.pchip{display:flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border-radius:999px;background:rgba(230,57,70,.25);cursor:pointer;font-size:14px;font-weight:600;transition:.2s}
+.pchip:hover{transform:scale(1.05)}
+.pchip.ok{background:rgba(46,196,182,.35)}
+.pchip img,.pchip .ph{width:32px;height:32px;border-radius:50%;object-fit:cover;background:#26305e;display:flex;align-items:center;justify-content:center;font-size:15px}
+.closedBanner{display:none;background:rgba(46,196,182,.2);border:1px solid var(--green);border-radius:12px;padding:12px;margin-bottom:12px;text-align:center;font-weight:600}
+
+/* show */
+#show{align-items:center;justify-content:center;text-align:center;flex-direction:column;cursor:pointer;user-select:none}
+.slide{animation:in .8s cubic-bezier(.2,.8,.2,1) both;padding:30px 20px;max-width:1300px;width:100%}
+@keyframes in{from{opacity:0;transform:scale(.9) translateY(40px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+.kicker{font-size:clamp(15px,1.8vw,22px);letter-spacing:7px;text-transform:uppercase;color:var(--gold)}
+.huge{font-family:var(--disp);font-size:clamp(90px,17vw,260px);line-height:1;margin:6px 0}
+.title{text-transform:uppercase;font-family:var(--disp);font-size:clamp(60px,9vw,150px);line-height:.95;margin-top:10px}
+.emoji{font-size:clamp(80px,13vw,170px);display:inline-block;animation:pop 1s cubic-bezier(.3,1.6,.5,1) both,wiggle 2.5s 1s ease-in-out infinite}
+@keyframes pop{from{transform:scale(0) rotate(-40deg)}}
+@keyframes wiggle{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.rw{font-family:var(--disp);font-size:clamp(28px,4vw,52px);letter-spacing:8px;color:var(--muted);animation:rw 1.2s steps(6) both}
+@keyframes rw{from{letter-spacing:40px;opacity:0}}
+.year{display:inline-block;padding:0 .05em;line-height:1;animation:glitch 3s infinite,shine 4s linear infinite}
+@keyframes glitch{0%,92%,100%{transform:none;filter:none}93%{transform:translate(-6px,3px) skewX(-8deg);filter:drop-shadow(6px 0 #2ec4b6) drop-shadow(-6px 0 #e63946)}96%{transform:translate(6px,-3px) skewX(8deg);filter:drop-shadow(-6px 0 #2ec4b6) drop-shadow(6px 0 #e63946)}}
+.votes{color:var(--muted);font-size:clamp(16px,2vw,24px);margin-top:8px}
+
+.avatar{border-radius:50%;object-fit:cover;border:5px solid var(--gold);background:#26305e;display:inline-flex;align-items:center;justify-content:center;font-family:var(--disp);color:var(--gold);position:relative;z-index:1}
+
+/* podio */
+.podium{display:flex;justify-content:center;align-items:flex-end;gap:clamp(16px,4vw,60px);margin-top:30px}
+.pod{display:flex;flex-direction:column;align-items:center;opacity:0;animation:in .7s both}
+.pod .avatar{width:clamp(110px,16vh,160px);height:clamp(110px,16vh,160px);font-size:60px;border-width:4px}
+.pod .avatar.mystery{border-style:dashed;font-size:90px;animation:pulse 1s infinite}
+.pod .n{font-weight:800;font-size:22px;margin-top:10px}
+.pod .v{font-size:14px;color:var(--muted)}
+.pod .bar{margin-top:10px;width:clamp(120px,14vw,170px);border-radius:14px 14px 0 0;display:flex;align-items:flex-start;justify-content:center;padding-top:10px;font-family:var(--disp);font-size:48px;transform-origin:bottom;animation:grow .8s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:inherit}
+@keyframes grow{from{transform:scaleY(0)}}
+.p1 .bar{height:190px;background:linear-gradient(var(--gold),#b8860b);color:#3a2a00}
+.p2 .bar{height:135px;background:linear-gradient(#eef1f7,#8d96ad);color:#222}
+.p3 .bar{height:95px;background:linear-gradient(#e09f6b,#8a5226);color:#2a1300}
+.pulse{animation:pulse 1.2s infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
+
+/* redoble */
+.drum{font-family:var(--disp);font-size:clamp(200px,40vh,420px);line-height:1;animation:zoom 1s ease-out both}
+@keyframes zoom{from{transform:scale(3);opacity:0}30%{opacity:1}to{transform:scale(.8);opacity:.0}}
+.shake{animation:shake .15s infinite}
+@keyframes shake{25%{transform:translate(2px,-2px)}75%{transform:translate(-2px,2px)}}
+
+/* ganador */
+.winners{display:flex;justify-content:center;gap:clamp(30px,6vw,90px);flex-wrap:wrap;margin-top:clamp(50px,9vh,90px)}
+.winner{position:relative;display:flex;flex-direction:column;align-items:center}
+.halo{position:relative;display:inline-block}
+.halo::before{content:"";position:absolute;inset:-35%;background:repeating-conic-gradient(from 0deg,rgba(255,209,102,.35) 0 10deg,transparent 10deg 20deg);border-radius:50%;animation:spin 14s linear infinite;-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.winner .avatar{width:clamp(190px,32vh,340px);height:clamp(190px,32vh,340px);font-size:120px;border-width:7px;box-shadow:0 0 80px rgba(255,209,102,.6);animation:pop .9s cubic-bezier(.3,1.6,.5,1) both}
+.crown{position:absolute;top:-14%;left:50%;font-size:clamp(60px,9vh,100px);z-index:2;animation:crown 1s .5s cubic-bezier(.3,1.6,.5,1) both,bob 2s 1.5s ease-in-out infinite;transform:translateX(-50%) rotate(-12deg)}
+@keyframes crown{from{transform:translate(-50%,-200%) rotate(-40deg);opacity:0}}
+@keyframes bob{50%{transform:translate(-50%,-10px) rotate(-6deg)}}
+.winner .name{font-family:var(--disp);font-size:clamp(60px,9vw,150px);line-height:1;margin-top:16px;animation:in .8s .4s both}
+.ranking{max-width:640px;margin:22px auto 0;text-align:left}
+.rk{display:flex;align-items:center;gap:12px;margin:7px 0;font-weight:600;opacity:0;animation:in .5s both}
+.rk .nm{width:120px;text-align:right;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk .tr{flex:1;height:18px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
+.rk .fl{height:100%;border-radius:9px;background:linear-gradient(90deg,var(--red),var(--gold));width:0;transition:width 1.2s cubic-bezier(.2,.9,.3,1)}
+.rk.top .fl{background:linear-gradient(90deg,var(--gold),#fff1c1)}
+.rk .pc{width:120px;font-size:15px;color:var(--muted)}
+
+/* final */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px;margin-top:30px}
+.gcell{animation:in .6s both;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:18px 10px}
+.gcell .avatar{width:110px;height:110px;font-size:46px;border-width:4px}
+.gcell .e{font-size:28px;margin-top:6px}
+.gcell .c{font-size:12px;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-top:4px}
+.gcell .w{font-weight:800;font-size:20px}
+
+/* hud */
+.hud{position:fixed;z-index:4;display:none}
+.hud.on{display:flex}
+#hudTop{top:34px;right:18px;gap:8px}
+#hudTop button{padding:8px 12px;font-size:14px;background:rgba(0,0,0,.35)}
+#progress{position:fixed;left:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--red),var(--gold));z-index:4;transition:width .5s;width:0}
+.hint{position:fixed;bottom:14px;left:0;right:0;text-align:center;color:rgba(255,255,255,.3);font-size:13px;z-index:2;pointer-events:none}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<canvas id="snow"></canvas>
+<div class="lights" id="lights"></div>
+
+<!-- ============ PANEL DE CONTROL ============ -->
+<section id="setup" class="screen on">
+  <div class="panel">
+    <h1 class="logo grad">REWIND<br>NAVIDEÑO <span id="yearLogo">2026</span></h1>
+    <p class="sub">Panel de control · conecta el Forms, carga las fotos y cuando estén todos los votos, ciérralo. 🎅</p>
+
+    <div class="card">
+      <h3>1 · Respuestas del Google Forms</h3>
+      <input type="text" id="csvUrl" placeholder="Pega aquí el link CSV publicado de la hoja de respuestas">
+      <div class="row">
+        <button id="btnConnect">🔗 Conectar</button>
+        <label class="btn">📄 Subir CSV a mano<input type="file" id="fCsv" accept=".csv,text/csv"></label>
+        <button id="btnDemo">🧪 Datos de prueba</button>
+      </div>
+      <p class="small" id="connStatus" style="margin-top:10px">Sin conectar.</p>
+    </div>
+
+    <div class="card">
+      <h3>2 · Votos en vivo</h3>
+      <div class="row" style="gap:34px">
+        <div><div class="stat" id="nVotes">0</div><div class="small">personas han votado</div></div>
+        <div><div class="stat" id="nCats">0</div><div class="small">categorías</div></div>
+        <div><div class="stat" id="nPpl">0</div><div class="small">nominados</div></div>
+      </div>
+      <div class="chips" id="catChips"></div>
+    </div>
+
+    <div class="card">
+      <h3>3 · Fotos de los participantes</h3>
+      <p class="small">Toca a cada persona para ponerle su foto, o carga varias a la vez nombradas igual que en el Forms (<b>Isra.jpg</b>, <b>Itseni.png</b>…). Se quedan guardadas en este navegador.</p>
+      <div class="chips" id="photoChips"></div>
+      <div class="row">
+        <label class="btn">📸 Cargar varias fotos<input type="file" id="fPhotos" accept="image/*" multiple></label>
+        <button id="btnClearPhotos">🗑️ Borrar fotos</button>
+      </div>
+      <input type="file" id="fOne" accept="image/*" class="hidden">
+    </div>
+
+    <div class="closedBanner" id="closedBanner">🔒 Votaciones cerradas · los resultados ya no cambian</div>
+    <button class="big" id="btnClose" disabled>🔒 Cerrar votaciones y empezar el Rewind</button>
+    <div class="row" id="closedRow" style="display:none;justify-content:center">
+      <button id="btnResume">▶ Continuar el Rewind</button>
+      <button id="btnRestart">⏮ Empezar desde el inicio</button>
+      <button id="btnReopen">🔓 Reabrir votaciones</button>
+    </div>
+    <p class="small" style="margin-top:12px;text-align:center">En pantalla: clic / espacio / → avanza · ← regresa · M silencio · F pantalla completa · Esc vuelve a este panel</p>
+  </div>
+</section>
+
+<!-- ============ PRESENTACIÓN ============ -->
+<section id="show" class="screen"></section>
+<div class="hud" id="hudTop"><button id="btnMute">🔊</button><button id="btnFs">⛶</button><button id="btnPanel">⚙️</button></div>
+<div id="progress"></div>
+<div class="hint" id="hint"></div>
+
+<script>
+/* =========================================================
+   CONFIG
+   ========================================================= */
+const YEAR = new Date().getMonth() < 6 ? new Date().getFullYear()-1 : new Date().getFullYear();
+const DEMO_PEOPLE = ['Alejandro','Fausto','Isra','Itseni'];
+const DEMO_QUESTIONS = ['¿Quién es el más wey?','¿Quién es el más chambeador?','¿Quién es el más antojeador?','¿Quién llega siempre tarde?','¿Quién es el alma de la fiesta?','¿Quién es el más chismoso?'];
+const IGNORE = /marca temporal|timestamp|correo|e-?mail|puntuaci|score/i;
+const EMOJIS = [[/wey|mens|tont|bab/,'🤪'],[/chamb|trabaj|esforz|workaholic/,'💼'],[/antoj|trag|com[ei]|hambr|glot/,'🍔'],[/tarde|impuntual|retras/,'⏰'],[/fiest|pist|bail|alma|fiester/,'🕺'],[/dorm|sue[nñ]o|flojo|huev/,'😴'],[/chism/,'🗣️'],[/borrach|peda|chup|tom[ao]/,'🍻'],[/amor|enamor|romant|novi/,'💘'],[/cel|tiktok|redes|insta/,'📱'],[/chistos|gracios|risa|payas/,'😂'],[/dram|berrinch/,'🎭'],[/gamer|jueg|videojueg/,'🎮'],[/estudi|nerd|matad|cerebr/,'🤓'],[/gast|dinero|codo|tacañ/,'💸'],[/guap|fach|estil|moda/,'😎'],[/llor|sentim/,'😭'],[/enoj|gru[nñ]/,'😤'],[/music|cant|karaok/,'🎤'],[/deport|gym|ejerci/,'💪']];
+
+/* =========================================================
+   UTILIDADES
+   ========================================================= */
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const $=id=>document.getElementById(id);
+const norm=s=>(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const low=s=>(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pretty=h=>h.replace(/^#/,'').replace(/^\s*¿?\s*(qui[eé]n\s+(es|fue|era|ser[aá])\s+)?/i,'').replace(/\?\s*$/,'').trim()||h;
+const emojiFor=h=>{const t=low(h);for(const [r,e] of EMOJIS)if(r.test(t))return e;return '🏆'};
+const votesTxt=n=>`${n} voto${n===1?'':'s'}`;
+const joinNames=a=>a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+' y '+a[a.length-1];
+
+function parseCSV(t){
+  t=t.replace(/^﻿/,'');
+  const out=[];let row=[],f='',q=false;
+  for(let i=0;i<t.length;i++){
+    const c=t[i];
+    if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"')q=true;
+    else if(c===','){row.push(f);f=''}
+    else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);out.push(row);row=[];f=''}
+    else f+=c;
+  }
+  if(f!==''||row.length){row.push(f);out.push(row)}
+  return out.filter(r=>r.some(x=>x.trim()!==''));
+}
+
+/* =========================================================
+   ESTADO
+   ========================================================= */
+let headers=[],rows=[],photos={},pollTimer=null,slides=[],idx=0,results=[],closed=false,source='none',soundOn=true,lastCount=-1,pendingPhotoFor=null,drumTimer=null;
+try{photos=JSON.parse(LS.get('rewindPhotos')||'{}')||{}}catch(e){photos={}}
+const savePhotos=()=>{if(!LS.set('rewindPhotos',JSON.stringify(photos)))$('connStatus').innerHTML+=' <span class="err">(no se pudieron guardar todas las fotos en el navegador, pero sí se usan en esta sesión)</span>'};
+
+function findPhoto(name){const k=norm(name);if(!k)return null;if(photos[k])return photos[k];for(const p in photos){if(p.length>=3&&k.length>=3&&(p.includes(k)||k.includes(p)))return photos[p]}return null}
+function avatar(name,cls=''){const src=findPhoto(name);if(src)return `<img class="avatar ${cls}" src="${src}" alt="${esc(name)}">`;const ini=String(name).split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase();return `<div class="avatar ${cls}">${esc(ini)}</div>`}
+
+/* =========================================================
+   DATOS
+   ========================================================= */
+function categories(){return headers.map((h,i)=>({h,i})).filter(c=>c.h&&!IGNORE.test(c.h)&&!c.h.trim().startsWith('#'))}
+function answers(cell){return (cell||'').split(/,\s+|;\s*/).map(x=>x.trim()).filter(Boolean)}
+function loadData(text){const d=parseCSV(text);if(!d.length)throw new Error('El CSV viene vacío');headers=d[0].map(h=>h.trim());rows=d.slice(1);renderStatus()}
+function compute(){
+  return categories().map(({h,i})=>{
+    const m={};let total=0;
+    rows.forEach(r=>answers(r[i]).forEach(n=>{const k=norm(n);if(!k)return;if(!m[k])m[k]={name:n,votes:0};m[k].votes++;total++}));
+    const list=Object.values(m).sort((a,b)=>b.votes-a.votes||a.name.localeCompare(b.name));
+    return{raw:h,title:pretty(h),emoji:emojiFor(h),list,total};
+  }).filter(c=>c.list.length);
+}
+function participants(){const s={};categories().forEach(({i})=>rows.forEach(r=>answers(r[i]).forEach(n=>{s[norm(n)]=s[norm(n)]||n})));return Object.values(s).sort((a,b)=>a.localeCompare(b))}
+
+function renderStatus(){
+  const nv=$('nVotes');if(rows.length!==lastCount){nv.textContent=rows.length;if(lastCount>=0){nv.classList.remove('bump');void nv.offsetWidth;nv.classList.add('bump')}lastCount=rows.length}
+  const cats=categories();$('nCats').textContent=cats.length;
+  $('catChips').innerHTML=cats.map(c=>`<span class="chip">${emojiFor(c.h)} ${esc(pretty(c.h))}</span>`).join('');
+  const ppl=participants();$('nPpl').textContent=ppl.length;
+  $('photoChips').innerHTML=ppl.map(p=>{const src=findPhoto(p);return `<span class="pchip ${src?'ok':''}" data-name="${esc(p)}" title="Toca para ${src?'cambiar':'poner'} foto">${src?`<img src="${src}" alt="">`:'<span class="ph">📷</span>'}${esc(p)}</span>`}).join('')||'<span class="small">Aparecen aquí cuando lleguen votos.</span>';
+  $('btnClose').disabled=closed||!(rows.length&&cats.length);
+}
+
+async function fetchCSV(){
+  const url=$('csvUrl').value.trim();if(!url)return false;
+  try{
+    const r=await fetch(url+(url.includes('?')?'&':'?')+'_='+Date.now(),{cache:'no-store'});
+    if(!r.ok)throw new Error('HTTP '+r.status+' — revisa el link');
+    const t=await r.text();
+    if(t.trim().startsWith('<'))throw new Error('El link no regresa CSV. Usa Archivo → Compartir → Publicar en la web → CSV');
+    loadData(t);source='url';
+    $('connStatus').innerHTML=`🟢 Conectado · actualizado ${new Date().toLocaleTimeString()} · se refresca cada 8 s`;
+    return true;
+  }catch(e){$('connStatus').innerHTML=`<span class="err">⚠️ ${esc(e.message||'No se pudo leer el link')}</span>`;return false}
+}
+function startPolling(){clearInterval(pollTimer);fetchCSV();pollTimer=setInterval(()=>{if(!closed)fetchCSV()},8000)}
+
+/* =========================================================
+   FOTOS
+   ========================================================= */
+function fileToData(f){return new Promise((res,rej)=>{const url=URL.createObjectURL(f),img=new Image();img.onload=()=>{const s=480,c=document.createElement('canvas'),m=Math.min(img.width,img.height);c.width=c.height=s;c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,s,s);URL.revokeObjectURL(url);res(c.toDataURL('image/jpeg',.85))};img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('Imagen inválida: '+f.name))};img.src=url})}
+$('fPhotos').onchange=async e=>{for(const f of e.target.files){try{photos[norm(f.name.replace(/\.[^.]+$/,''))]=await fileToData(f)}catch(err){console.warn(err)}}e.target.value='';savePhotos();renderStatus()};
+$('photoChips').onclick=e=>{const c=e.target.closest('.pchip');if(!c)return;pendingPhotoFor=c.dataset.name;$('fOne').click()};
+$('fOne').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||!pendingPhotoFor)return;
+  const k=norm(pendingPhotoFor);for(const p in photos)if(p!==k&&(p.includes(k)||k.includes(p)))delete photos[p];
+  try{photos[k]=await fileToData(f)}catch(err){alert(err.message)}savePhotos();renderStatus()};
+$('btnClearPhotos').onclick=()=>{if(confirm('¿Borrar todas las fotos guardadas?')){photos={};LS.del('rewindPhotos');renderStatus()}};
+
+/* =========================================================
+   SONIDO (sintetizado, sin archivos)
+   ========================================================= */
+let AC=null;
+function ac(){if(!soundOn)return null;if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(AC.state==='suspended')AC.resume();return AC}
+function noise(a,t,dur,vol,freq){const n=Math.floor(a.sampleRate*dur),b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);const s=a.createBufferSource();s.buffer=b;const f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=freq;const g=a.createGain();g.gain.value=vol;s.connect(f);f.connect(g);g.connect(a.destination);s.start(t)}
+function tone(a,t,f,dur,vol,type){const o=a.createOscillator(),g=a.createGain();o.type=type||'triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+dur+.05)}
+const SFX={
+  drumroll(sec){const a=ac();if(!a)return;const t0=a.currentTime;for(let t=0;t<sec;t+=.04)noise(a,t0+t,.07,.12+.45*t/sec,700+Math.random()*300);noise(a,t0+sec,1.4,.6,5000)},
+  fanfare(){const a=ac();if(!a)return;const t0=a.currentTime+.05;[[523,0,.25],[659,.13,.25],[784,.26,.25],[1047,.39,.6],[784,.62,.18],[1047,.75,1.3]].forEach(([f,d,l])=>{tone(a,t0+d,f,l,.18,'sawtooth');tone(a,t0+d,f/2,l,.12,'triangle')})},
+  whoosh(){const a=ac();if(!a)return;noise(a,a.currentTime,.35,.25,1800)},
+  bell(){const a=ac();if(!a)return;const t=a.currentTime;[1319,1568,2093].forEach((f,i)=>tone(a,t+i*.09,f,.9,.09,'sine'))},
+  tick(){const a=ac();if(!a)return;tone(a,a.currentTime,180,.25,.35,'sine');noise(a,a.currentTime,.12,.4,400)}
+};
+
+/* =========================================================
+   PRESENTACIÓN
+   ========================================================= */
+function burst(big){if(!window.confetti)return;const o={spread:100,ticks:280,colors:['#e63946','#ffd166','#2ec4b6','#ffffff','#7b8cff']};confetti({...o,particleCount:big?200:90,origin:{y:.6}});if(big){setTimeout(()=>confetti({...o,particleCount:120,angle:60,origin:{x:0,y:.75}}),250);setTimeout(()=>confetti({...o,particleCount:120,angle:120,origin:{x:1,y:.75}}),450);setTimeout(()=>confetti({...o,particleCount:80,spread:160,origin:{y:.2},shapes:['star']}),900)}}
+
+function buildSlides(){
+  slides=[];const n=results.length,totalVotes=rows.length;
+  slides.push({type:'intro',html:`<div class="rw">◀◀ REWIND</div><div class="huge"><span class="year grad">${YEAR}</span></div><div class="kicker">Posada Navideña · Edición especial</div><div class="votes">${totalVotes} votos · ${n} categorías · que empiece el chisme 🎄</div>`,enter:()=>SFX.bell()});
+  results.forEach((c,k)=>{
+    const top=c.list[0].votes,winners=c.list.filter(x=>x.votes===top),rest=c.list.slice(winners.length),tie=winners.length>1;
+    slides.push({type:'cat',html:`<div class="kicker">Categoría ${k+1} de ${n}</div><div class="emoji">${c.emoji}</div><div class="title grad">${esc(c.title)}</div>`,enter:()=>SFX.whoosh()});
+    if(rest.length){
+      const pod=(p,cls,d,place)=>p?`<div class="pod ${cls}" style="animation-delay:${d}s">${avatar(p.name)}<div class="n">${esc(p.name)}</div><div class="v">${votesTxt(p.votes)}</div><div class="bar">${place}</div></div>`:'';
+      slides.push({type:'podium',html:`<div class="kicker">${c.emoji} ${esc(c.title)}</div><div class="podium">${pod(rest[0],'p2',.3,2)}<div class="pod p1" style="animation-delay:1.3s"><div class="avatar mystery">?</div><div class="n">¿Quién será?</div><div class="v">&nbsp;</div><div class="bar">1</div></div>${pod(rest[1],'p3',.8,3)}</div>`,enter:()=>{setTimeout(SFX.tick,300);setTimeout(SFX.tick,800);setTimeout(SFX.whoosh,1300)}});
+    }
+    slides.push({type:'drum',html:`<div class="kicker shake">${tie?'Esto está reñido…':'Y el ganador es…'}</div><div id="drumNum" class="drum grad"></div>`,enter:runDrum});
+    const max=c.list[0].votes;
+    const ranking=c.list.slice(0,6).map((p,j)=>`<div class="rk ${p.votes===top?'top':''}" style="animation-delay:${1+j*.12}s"><div class="nm">${esc(p.name)}</div><div class="tr"><div class="fl" data-w="${Math.round(p.votes/max*100)}"></div></div><div class="pc">${votesTxt(p.votes)} · ${Math.round(p.votes/c.total*100)}%</div></div>`).join('');
+    slides.push({type:'winner',html:`<div class="kicker">${tie?'¡EMPATE! · ':''}${c.emoji} ${esc(c.title)}</div><div class="winners">${winners.map(w=>`<div class="winner"><div class="halo"><span class="crown">👑</span>${avatar(w.name)}</div><div class="name grad">${esc(w.name)}</div></div>`).join('')}</div><div class="votes">${votesTxt(top)}${tie?' cada quien':''} de ${c.total}</div><div class="ranking">${ranking}</div>`,enter:()=>{burst(true);SFX.fanfare();setTimeout(()=>document.querySelectorAll('.fl').forEach(el=>el.style.width=el.dataset.w+'%'),1100)}});
+  });
+  slides.push({type:'final',html:`<div class="kicker">Salón de la fama ${YEAR}</div><div class="grid">${results.map((c,k)=>{const w=c.list.filter(x=>x.votes===c.list[0].votes).map(x=>x.name);return `<div class="gcell" style="animation-delay:${k*.12}s">${avatar(w[0])}<div class="e">${c.emoji}</div><div class="c">${esc(c.title)}</div><div class="w">${esc(joinNames(w))}</div></div>`}).join('')}</div><div class="title grad" style="margin-top:26px">¡Feliz Navidad! 🎄</div>`,enter:()=>{burst(false);SFX.bell();setTimeout(()=>burst(false),1200)}});
+}
+
+function runDrum(){
+  const here=idx,seq=['3','2','1'];let i=0;SFX.drumroll(2.6);
+  const step=()=>{if(idx!==here)return;const el=$('drumNum');if(!el)return;
+    if(i<seq.length){el.textContent=seq[i++];el.style.animation='none';void el.offsetWidth;el.style.animation='';drumTimer=setTimeout(step,900)}
+    else go(idx+1);};
+  step();
+}
+
+function go(i,dir){
+  clearTimeout(drumTimer);
+  i=Math.max(0,Math.min(slides.length-1,i));
+  if(dir<0&&slides[i]&&slides[i].type==='drum')i=Math.max(0,i-1);
+  idx=i;const s=slides[idx];
+  $('show').innerHTML=`<div class="slide">${s.html}</div>`;
+  $('progress').style.width=((idx+1)/slides.length*100)+'%';
+  if(s.enter)setTimeout(s.enter,s.type==='drum'?100:350);
+}
+const next=()=>{if(slides[idx]&&slides[idx].type==='drum')return;go(idx+1,1)};
+const prev=()=>go(idx-1,-1);
+
+function enterShow(at){
+  $('setup').classList.remove('on');$('show').classList.add('on');$('hudTop').classList.add('on');
+  $('hint').textContent='clic / espacio → siguiente · ← anterior · Esc panel';setTimeout(()=>$('hint').textContent='',6000);
+  fullscreen(true);go(at||0);
+}
+function exitShow(){
+  clearTimeout(drumTimer);$('show').classList.remove('on');$('setup').classList.add('on');$('hudTop').classList.remove('on');$('progress').style.width=0;$('hint').textContent='';
+  $('closedBanner').style.display=closed?'block':'none';$('closedRow').style.display=closed?'flex':'none';$('btnClose').style.display=closed?'none':'block';renderStatus();
+}
+function fullscreen(on){try{if(on&&!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen()}catch(e){}}
+
+/* =========================================================
+   EVENTOS
+   ========================================================= */
+$('btnConnect').onclick=()=>{const u=$('csvUrl').value.trim();if(!u)return $('connStatus').innerHTML='<span class="err">Pega primero el link</span>';LS.set('rewindCsv',u);startPolling()};
+$('fCsv').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;clearInterval(pollTimer);f.text().then(t=>{try{loadData(t);source='file';$('connStatus').textContent='📄 CSV cargado a mano ('+f.name+')'}catch(err){$('connStatus').innerHTML=`<span class="err">⚠️ ${esc(err.message)}</span>`}})};
+$('btnDemo').onclick=()=>{
+  clearInterval(pollTimer);
+  const pick=()=>DEMO_PEOPLE[Math.floor(Math.random()*Math.random()*DEMO_PEOPLE.length*1.3)%DEMO_PEOPLE.length];
+  let csv='Marca temporal,'+DEMO_QUESTIONS.map(q=>`"${q}"`).join(',')+',# ¿Quién eres?\n';
+  for(let i=0;i<12;i++)csv+=`2026/12/19 21:${10+i}:00,`+DEMO_QUESTIONS.map(pick).join(',')+`,${DEMO_PEOPLE[i%DEMO_PEOPLE.length]}\n`;
+  loadData(csv);source='demo';$('connStatus').textContent='🧪 Usando datos de prueba (Alejandro, Fausto, Isra e Itseni)';
+};
+$('btnClose').onclick=async()=>{
+  if(!confirm('¿Cerrar votaciones? Se toman los votos de este momento y empieza el Rewind.'))return;
+  clearInterval(pollTimer);
+  if(source==='url')await fetchCSV();
+  results=compute();if(!results.length)return alert('No hay votos todavía');
+  closed=true;ac();buildSlides();enterShow(0);
+};
+$('btnResume').onclick=()=>enterShow(idx);
+$('btnRestart').onclick=()=>enterShow(0);
+$('btnReopen').onclick=()=>{if(!confirm('¿Reabrir votaciones? Se vuelven a contar los votos nuevos.'))return;closed=false;exitShow();if(source==='url')startPolling()};
+$('btnMute').onclick=e=>{e.stopPropagation();soundOn=!soundOn;$('btnMute').textContent=soundOn?'🔊':'🔇'};
+$('btnFs').onclick=e=>{e.stopPropagation();fullscreen(!document.fullscreenElement)};
+$('btnPanel').onclick=e=>{e.stopPropagation();exitShow()};
+$('show').onclick=next;
+document.addEventListener('keydown',e=>{
+  if(!$('show').classList.contains('on'))return;
+  if(['ArrowRight',' ','Enter','PageDown'].includes(e.key)){e.preventDefault();next()}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}
+  else if(e.key==='Escape')exitShow();
+  else if(e.key==='m'||e.key==='M')$('btnMute').click();
+  else if(e.key==='f'||e.key==='F')fullscreen(!document.fullscreenElement);
+});
+
+/* =========================================================
+   ARRANQUE + DECORACIÓN
+   ========================================================= */
+$('yearLogo').textContent=YEAR;
+$('lights').innerHTML='<div class="bulb"></div>'.repeat(Math.max(12,Math.floor(innerWidth/70)));
+renderStatus();
+const saved=LS.get('rewindCsv');if(saved){$('csvUrl').value=saved;startPolling()}
+(()=>{const c=$('snow'),x=c.getContext('2d');let W,H,f=[];const rs=()=>{W=c.width=innerWidth;H=c.height=innerHeight};addEventListener('resize',rs);rs();
+for(let i=0;i<160;i++)f.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.6+.5,s:Math.random()*.8+.3,d:Math.random()*6.28});
+(function loop(){x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.85)';f.forEach(p=>{p.y+=p.s;p.d+=.01;p.x+=Math.sin(p.d)*.4;if(p.y>H){p.y=-5;p.x=Math.random()*W}x.beginPath();x.arc(p.x,p.y,p.r,0,6.28);x.fill()});requestAnimationFrame(loop)})()})();
+</script>
+</body>
+</html>
