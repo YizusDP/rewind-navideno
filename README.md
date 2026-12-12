@@ -1,6 +1,13 @@
 # 🎄 Rewind Navideño
 
-Presentación tipo "Wrapped" para la posada: la banda vota en un **Google Forms** ("¿Quién es el más wey?", "¿el más chambeador?", "¿el más antojeador?"…) y esta página arma sola las categorías, cuenta los votos en vivo y, al **cerrar votaciones**, revela a los ganadores con podio, redoble, corona, confeti y foto.
+Presentación estilo tarjeta navideña tipo Kahoot para la posada: la banda vota en un **Google Forms** ("¿Quién es el más wey?", "¿el más chambeador?", "¿el más antojeador?"…) y esta página arma sola las preguntas, cuenta los votos en vivo y, al **cerrar votaciones**, revela cada resultado:
+
+1. **La pregunta numerada**, con un personaje navideño (pingüino, reno, muñeco de nieve o galleta).
+2. **El podio de regalos** con el 2° y 3° lugar.
+3. **"XX% VOTOS"** contando con redoble.
+4. **El ganador** con su foto dentro de una corona navideña, confeti, fanfarria y las barras de votos.
+
+Al final sale un **Salón de la fama** con todos los ganadores como esferas colgando.
 
 **▶ Demo en vivo:** https://yizusdp.github.io/rewind-navideno/ (botón **🧪 Datos de prueba**)
 
@@ -18,7 +25,7 @@ Presentación tipo "Wrapped" para la posada: la banda vota en un **Google Forms*
 
 | Tecla | Acción |
 |---|---|
-| Clic / Espacio / → | Siguiente |
+| Clic / Espacio / → | Siguiente (en el % se salta el conteo) |
 | ← | Anterior |
 | M | Silenciar / activar el sonido |
 | F | Pantalla completa |
